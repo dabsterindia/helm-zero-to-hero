@@ -1,0 +1,23 @@
+global: {}
+
+image:
+  repository: postgres
+  tag: "16-alpine"
+
+auth:
+  username: webshop
+  password: change-me-in-prod
+  database: webshop
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClassName: ""   # "" = cluster default StorageClass
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

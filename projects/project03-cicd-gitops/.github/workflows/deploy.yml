@@ -1,0 +1,74 @@
+name: Webshop Deploy (push-based CI/CD)
+
+# This is the PUSH-based half of Project 3 — CI itself calls `helm upgrade`
+# against the target cluster. Compare against argocd/*.yaml and flux/*.yaml
+# for the PULL-based (GitOps) alternative covering the same chart. See
+# 12-cicd-gitops.md §12.1 for the model comparison this project exercises.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/project01-multitier-app/charts/webshop/**"
+  workflow_dispatch: {}
+
+env:
+  CHART_PATH: projects/project01-multitier-app/charts/webshop
+
+jobs:
+  lint-and-unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with: { version: v3.15.0 }
+      - run: helm dependency update "$CHART_PATH"
+      - run: helm lint "$CHART_PATH" --with-subcharts --strict
+      - name: Render + validate every environment's values
+        run: |
+          for env in dev staging prod; do
+            echo "=== $env ==="
+            helm template "$CHART_PATH" -f "$CHART_PATH/values-$env.yaml" > /dev/null
+          done
+
+  deploy-dev:
+    needs: lint-and-unittest
+    runs-on: ubuntu-latest
+    environment: dev   # GitHub Environments — gives dev its own secrets, no manual approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with: { version: v3.15.0 }
+      - uses: azure/k8s-set-context@v4
+        with:
+          kubeconfig: ${{ secrets.KUBE_CONFIG }}
+      - name: Deploy to dev
+        run: |
+          helm dependency update "$CHART_PATH"
+          helm upgrade --install webshop-dev "$CHART_PATH" \
+            --namespace webshop-dev --create-namespace \
+            -f "$CHART_PATH/values-dev.yaml" \
+            --set backend.image.tag=${{ github.sha }} \
+            --atomic --wait --timeout 5m
+      - run: helm test webshop-dev --namespace webshop-dev
+
+  deploy-prod:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: prod   # GitHub Environments — configure a required reviewer here for a manual gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with: { version: v3.15.0 }
+      - uses: azure/k8s-set-context@v4
+        with:
+          kubeconfig: ${{ secrets.KUBE_CONFIG }}
+      - name: Deploy to prod
+        run: |
+          helm dependency update "$CHART_PATH"
+          helm upgrade --install webshop-prod "$CHART_PATH" \
+            --namespace webshop-prod --create-namespace \
+            -f "$CHART_PATH/values-prod.yaml" \
+            --set backend.image.tag=${{ github.sha }} \
+            --atomic --wait --timeout 5m
+      - run: helm test webshop-prod --namespace webshop-prod

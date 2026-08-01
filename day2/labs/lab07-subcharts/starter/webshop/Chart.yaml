@@ -1,0 +1,12 @@
+apiVersion: v2
+name: webshop
+description: Lab 7 — umbrella chart composing frontend, backend, and an optional cache
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+dependencies:
+  # TASK 1: declare frontend and backend as local dependencies (no repository
+  # field needed — they already live in charts/, Helm finds them by
+  # name+version match). Then add cache as a third dependency, gated by a
+  # `condition` on cache.enabled so it's optional.
+  # TODO

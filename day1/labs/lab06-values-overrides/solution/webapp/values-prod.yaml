@@ -1,0 +1,32 @@
+# Delta-only overrides for production.
+replicaCount: 5
+
+image:
+  # Prod is ALWAYS pinned to an immutable semver tag, never "latest" or a
+  # floating tag. "latest" means the exact code running in prod can change
+  # underneath you on any pod restart/reschedule with zero record of what
+  # changed — unacceptable for anything you need to reliably roll back.
+  tag: "1.4.2"
+
+ingress:
+  enabled: true
+  hosts:
+    - host: app.example.com
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls:
+    - secretName: app-example-com-tls
+      hosts:
+        - app.example.com
+
+env:
+  LOG_LEVEL: warn
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi

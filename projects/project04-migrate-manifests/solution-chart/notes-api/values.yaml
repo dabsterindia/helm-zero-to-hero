@@ -1,0 +1,42 @@
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  tag: latest
+
+service:
+  port: 80
+
+logLevel: info
+
+database:
+  host: notes-db
+  # Set to a pre-existing Secret's name to use an externally-managed
+  # database instead of having this chart create its own Secret — see
+  # 13-best-practices-security.md §13.1.
+  existingSecret: ""
+  existingSecretPasswordKey: password
+  # REQUIRED when existingSecret is "" — pass with --set database.password=...
+  # or a values file that is NOT committed to git. Left empty here on
+  # purpose: this chart refuses to render (via `required`, see
+  # 05-templating-deep-dive.md §5.11) rather than ship a real-looking
+  # default that someone forgets to change.
+  password: ""
+
+config:
+  FEATURE_FLAG_NEW_EDITOR: "true"
+  MAX_NOTE_LENGTH: "5000"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70

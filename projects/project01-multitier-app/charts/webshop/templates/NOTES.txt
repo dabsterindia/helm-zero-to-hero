@@ -1,0 +1,14 @@
+webshop has been deployed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+{{- if .Values.ingress.enabled }}
+Application URL: http://{{ .Values.ingress.host }}
+  /      -> frontend
+  /api   -> backend
+{{- else }}
+Ingress is disabled. Reach the app via port-forward:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ .Release.Name }}-frontend 8080:80
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ .Release.Name }}-backend 8081:80
+{{- end }}
+
+Run the post-deploy smoke test:
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

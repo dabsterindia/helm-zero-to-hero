@@ -1,0 +1,25 @@
+# Delta-only overrides for production.
+frontend:
+  replicaCount: 3
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits:   { cpu: 500m, memory: 256Mi }
+
+backend:
+  replicaCount: 3
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits:   { cpu: 1, memory: 512Mi }
+
+database:
+  enabled: true
+  persistence:
+    size: 20Gi
+
+ingress:
+  enabled: true
+  host: webshop.example.com
+  tls:
+    - secretName: webshop-example-com-tls
+      hosts:
+        - webshop.example.com

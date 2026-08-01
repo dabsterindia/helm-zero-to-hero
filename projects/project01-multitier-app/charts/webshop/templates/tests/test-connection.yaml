@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-webshop-test-connection
+  labels:
+    app: webshop-test
+    release: {{ .Release.Name }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: check-frontend
+      image: busybox:stable
+      command: ["wget"]
+      args: ["-qO-", "--timeout=5", "http://{{ .Release.Name }}-frontend"]
+    - name: check-backend
+      image: busybox:stable
+      command: ["wget"]
+      args: ["-qO-", "--timeout=5", "http://{{ .Release.Name }}-backend/status/200"]
+  restartPolicy: Never

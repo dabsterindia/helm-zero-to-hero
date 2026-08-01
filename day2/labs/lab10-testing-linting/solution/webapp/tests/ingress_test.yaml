@@ -1,0 +1,15 @@
+suite: test ingress
+templates:
+  - templates/ingress.yaml
+tests:
+  - it: should not render when disabled (default)
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render one document when enabled
+    set:
+      ingress.enabled: true
+    asserts:
+      - hasDocuments:
+          count: 1

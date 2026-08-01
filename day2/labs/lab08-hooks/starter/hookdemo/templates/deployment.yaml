@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-hookdemo
+  labels:
+    app: hookdemo
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: hookdemo
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: hookdemo
+        release: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: hookdemo
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.service.port }}

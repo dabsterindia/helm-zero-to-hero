@@ -1,0 +1,36 @@
+suite: test configmap
+templates:
+  - templates/configmap.yaml
+set:
+  database.password: "test-only-password"
+tests:
+  - it: should render every key given in values.config
+    # NOTE: helm-unittest's `set` deep-merges into values.yaml's existing
+    # defaults rather than replacing the whole map (same merge semantics as
+    # -f/--set on the real CLI, see day1/06-values-and-overrides.md §6.1) —
+    # so FEATURE_FLAG_NEW_EDITOR/MAX_NOTE_LENGTH from values.yaml are still
+    # present here too. This test only asserts the NEW keys render
+    # correctly, not that old ones are gone.
+    set:
+      config:
+        FOO: "bar"
+        BAZ: "1234"
+    asserts:
+      - equal:
+          path: data.FOO
+          value: "bar"
+      - equal:
+          path: data.BAZ
+          value: "1234"
+      - equal:
+          path: data.FEATURE_FLAG_NEW_EDITOR
+          value: "true"
+
+  - it: string-typed values stay quoted strings even when numeric-looking
+    set:
+      config:
+        MAX_NOTE_LENGTH: "9999"
+    asserts:
+      - equal:
+          path: data.MAX_NOTE_LENGTH
+          value: "9999"

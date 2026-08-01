@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "mychart.fullname" . }}
+  labels:
+    {{- include "mychart.labels" . | nindent 4 }}
+spec:
+  # TASK 4a: type from .Values.service.type
+  type: # TODO
+  ports:
+    # TASK 4b: port and targetPort from .Values.service.port (targetPort should match the
+    # container port's NAME "http", not the number, so it keeps working if you ever change it)
+    - port: # TODO
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "mychart.selectorLabels" . | nindent 4 }}

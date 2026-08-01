@@ -1,0 +1,29 @@
+global: {}
+
+replicaCount: 1
+
+image:
+  repository: kennethreitz/httpbin
+  tag: latest
+
+service:
+  port: 80
+
+database:
+  # Both left empty by default: the backend then assumes the bundled
+  # `database` subchart is installed alongside it in the same release, and
+  # derives its host/secret name from the shared .Release.Name. Set these
+  # explicitly to point at an external, self-hosted database instead (e.g.
+  # a managed RDS instance) without needing the bundled database subchart
+  # at all — see 13-best-practices-security.md §13.1's existingSecret pattern.
+  host: ""
+  port: 5432
+  existingSecretName: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

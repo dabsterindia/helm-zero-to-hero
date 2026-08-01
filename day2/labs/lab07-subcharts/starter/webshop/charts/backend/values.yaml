@@ -1,0 +1,15 @@
+# Default global: {} so this chart still lints/installs standalone
+# (outside the webshop umbrella) without a nil-pointer error on .Values.global.
+global: {}
+
+replicaCount: 1
+
+image:
+  repository: myorg/backend
+  tag: ""
+
+service:
+  port: 8080
+
+env:
+  LOG_LEVEL: info

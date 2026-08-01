@@ -1,0 +1,6 @@
+webshop has been deployed as release "{{ .Release.Name }}".
+
+Components installed:
+  - frontend (always on)
+  - backend  (always on)
+  - cache    {{ if .Values.cache.enabled }}(enabled){{ else }}(disabled — set cache.enabled=true to turn on){{ end }}

@@ -1,0 +1,23 @@
+global: {}
+
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  tag: latest
+
+service:
+  port: 80
+
+backend:
+  # empty -> defaults to "<release>-backend", the bundled backend
+  # subchart's Service. Override to point at a backend deployed elsewhere.
+  url: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

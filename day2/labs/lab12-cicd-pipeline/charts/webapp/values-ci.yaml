@@ -1,0 +1,5 @@
+# Override for the CI pipeline's ephemeral kind cluster — needs a real,
+# pullable image tag (the chart's own default falls back to
+# .Chart.AppVersion "1.0.0", which isn't a real published tag).
+image:
+  tag: latest

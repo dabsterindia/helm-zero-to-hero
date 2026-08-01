@@ -1,0 +1,19 @@
+# Delta-only overrides for dev. Everything not listed here inherits from values.yaml.
+replicaCount: 1
+
+image:
+  tag: latest
+
+ingress:
+  enabled: false   # dev is reached via port-forward, no public hostname needed
+
+env:
+  LOG_LEVEL: debug
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 50m
+    memory: 64Mi

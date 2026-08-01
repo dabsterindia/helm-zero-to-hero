@@ -1,0 +1,32 @@
+# PULL-based (GitOps) counterpart to .github/workflows/deploy.yml's
+# `deploy-dev` job — same chart, same values file, fundamentally different
+# delivery mechanism. See 12-cicd-gitops.md §12.3.
+#
+# Requires Argo CD installed in the target cluster (not something this
+# training repo installs for you — see
+# https://argo-cd.readthedocs.io/en/stable/getting_started/ to stand one up
+# in your own lab cluster). Apply with:
+#   kubectl apply -f argocd/webshop-dev-application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webshop-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_ORG/helm-zero-to-hero.git   # replace with your fork's URL
+    targetRevision: main
+    path: projects/project01-multitier-app/charts/webshop
+    helm:
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webshop-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

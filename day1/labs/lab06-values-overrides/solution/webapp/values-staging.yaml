@@ -1,0 +1,24 @@
+# Delta-only overrides for staging.
+replicaCount: 2
+
+image:
+  tag: staging   # floating tag that staging always tracks (CI re-pushes it on every merge to main)
+
+ingress:
+  enabled: true
+  hosts:
+    - host: app.staging.example.com
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+
+env:
+  LOG_LEVEL: info
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

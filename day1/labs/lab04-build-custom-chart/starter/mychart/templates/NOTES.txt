@@ -1,0 +1,11 @@
+{{ .Chart.Name }} has been deployed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+{{/*
+TASK 6: Print connection instructions that depend on the configuration:
+  - if .Values.ingress.enabled: print each ingress host URL
+  - else if .Values.service.type == "NodePort": print the kubectl one-liner to find the node port
+  - else if .Values.service.type == "LoadBalancer": tell the user to watch `kubectl get svc -w`
+  - else (ClusterIP): print the `kubectl port-forward` command
+See 04-chart-anatomy.md §4.6 for the pattern.
+*/}}
+TODO: implement the conditional connection instructions described above.

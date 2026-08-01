@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notes-api-config
+  namespace: notes-prod
+data:
+  FEATURE_FLAG_NEW_EDITOR: "false"
+  MAX_NOTE_LENGTH: "10000"

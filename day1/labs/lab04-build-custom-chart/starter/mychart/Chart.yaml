@@ -1,0 +1,12 @@
+apiVersion: v2
+name: mychart
+description: Lab 4 reference solution — a simple values-driven web app chart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - web
+  - training
+maintainers:
+  - name: Platform Team
+    email: platform@example.com

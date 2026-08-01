@@ -1,0 +1,26 @@
+# Note the missing `syncPolicy.automated` block here, unlike dev/staging —
+# prod deliberately requires a human to click "Sync" in the Argo CD UI (or
+# run `argocd app sync webshop-prod`) rather than auto-applying on every
+# Git change. This is a common, deliberate asymmetry: fast/automatic in
+# dev+staging, a manual gate in prod, all still expressed as Git state
+# rather than a bespoke pipeline approval step.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webshop-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_ORG/helm-zero-to-hero.git
+    targetRevision: main
+    path: projects/project01-multitier-app/charts/webshop
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webshop-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

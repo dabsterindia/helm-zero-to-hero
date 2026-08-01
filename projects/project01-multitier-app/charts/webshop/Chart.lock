@@ -1,0 +1,12 @@
+dependencies:
+- name: frontend
+  repository: ""
+  version: 0.1.0
+- name: backend
+  repository: ""
+  version: 0.1.0
+- name: database
+  repository: ""
+  version: 0.1.0
+digest: sha256:ff3e9f6c4d3bc60c49f9ede6fd6e9e2f5c51e9053e8b6e0788af751ec362a139
+generated: "2026-08-02T00:01:26.347746+05:30"

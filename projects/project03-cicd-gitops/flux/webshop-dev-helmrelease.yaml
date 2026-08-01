@@ -1,0 +1,39 @@
+# Flux equivalent of argocd/webshop-dev-application.yaml — same chart, same
+# values file, different GitOps controller. Requires Flux installed in the
+# target cluster (https://fluxcd.io/flux/installation/) plus a
+# GitRepository source named "helm-zero-to-hero" pointing at this repo,
+# created separately, e.g.:
+#
+#   flux create source git helm-zero-to-hero \
+#     --url=https://github.com/YOUR_ORG/helm-zero-to-hero.git \
+#     --branch=main --interval=1m
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: helm-zero-to-hero
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/YOUR_ORG/helm-zero-to-hero.git
+  ref:
+    branch: main
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: webshop-dev
+  namespace: webshop-dev
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: projects/project01-multitier-app/charts/webshop
+      sourceRef:
+        kind: GitRepository
+        name: helm-zero-to-hero
+        namespace: flux-system
+  valuesFrom:
+    - kind: ConfigMap
+      name: webshop-dev-values   # or inline `values:` block — see day2/12-cicd-gitops.md §12.4
+  install:
+    createNamespace: true

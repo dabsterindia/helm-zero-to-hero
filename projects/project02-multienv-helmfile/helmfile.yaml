@@ -1,0 +1,27 @@
+environments:
+  dev:
+    values:
+      - environments/dev/values.yaml
+  staging:
+    values:
+      - environments/staging/values.yaml
+  prod:
+    values:
+      - environments/prod/values.yaml
+
+---
+
+releases:
+  - name: webshop-{{ .Environment.Name }}
+    namespace: webshop-{{ .Environment.Name }}
+    createNamespace: true
+    chart: ../project01-multitier-app/charts/webshop
+    # environment-specific deltas (dev/staging/prod) layered on top of the
+    # chart's own values.yaml defaults — same layering principle as
+    # day1/06-values-and-overrides.md, just declared once here instead of
+    # remembering the right `-f` flags per environment by hand.
+    values:
+      - environments/{{ .Environment.Name }}/values.yaml
+    wait: true
+    timeout: 180
+    atomic: true

@@ -1,0 +1,15 @@
+global:
+  imageRegistry: registry.example.com
+
+frontend:
+  replicaCount: 2
+  image:
+    tag: "1.0.0"
+
+backend:
+  replicaCount: 2
+  image:
+    tag: "1.0.0"
+
+cache:
+  enabled: false

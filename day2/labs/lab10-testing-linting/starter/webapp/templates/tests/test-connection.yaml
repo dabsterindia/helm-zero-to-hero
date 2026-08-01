@@ -1,0 +1,11 @@
+{{/*
+TASK 4: a `helm test`-hook Pod that wget's this release's Service and fails
+(non-zero exit) if it can't get a response. Requirements:
+  - kind: Pod
+  - annotation "helm.sh/hook": test
+  - restartPolicy: Never
+  - one container running `wget -qO- --timeout=5 http://<service-name>:<port>`
+    (service name is "<release-name>-webapp", port is .Values.service.port)
+See 10-testing-linting.md §10.5 for the reference pattern.
+*/}}
+# TODO: implement the test Pod described above.

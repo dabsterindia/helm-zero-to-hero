@@ -1,0 +1,16 @@
+apiVersion: v2
+name: webshop
+description: Lab 7 reference solution — umbrella chart composing frontend, backend, and an optional cache
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+dependencies:
+  # frontend and backend are local subcharts already vendored under charts/ —
+  # no `repository` field needed; Helm finds them there by name+version match.
+  - name: frontend
+    version: "0.1.0"
+  - name: backend
+    version: "0.1.0"
+  - name: cache
+    version: "0.1.0"
+    condition: cache.enabled

@@ -1,0 +1,14 @@
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  tag: latest
+
+service:
+  port: 80
+
+migration:
+  enabled: true
+  command:
+    - "echo"
+    - "running migration..."

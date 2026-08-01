@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "webapp.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}
+        release: {{ .Release.Name }}
+    spec:
+      containers:
+        # EXERCISE 1: single pipeline. Name = .Release.Name, lowercased,
+        # trailing "-" trimmed, capped at 63 chars.
+        - name: # TODO
+          # EXERCISE 5: call your webapp.imageRef named template
+          image: # TODO
+
+          env:
+            # EXERCISE 2: range over the .Values.env MAP ($key, $value).
+            # Render "name"/"value" pairs. Quote every value.
+            # TODO
+
+          # EXERCISE 4: use `with .Values.resources` (not `if`) so the whole
+          # `resources:` block disappears if the value is empty. Pipe the
+          # with-scoped value through toYaml.
+          # TODO
+
+        # EXERCISE 3: range over the .Values.sidecars LIST of {name, image}.
+        # Each becomes an extra container whose image is prefixed with
+        # .Values.image.registry. You're inside a range — "." is the sidecar
+        # item, not the root — you need "$" to reach .Values.image.registry.
+        # TODO

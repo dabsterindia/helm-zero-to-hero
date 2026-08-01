@@ -1,0 +1,32 @@
+# Chart defaults — safe, minimal, works standalone with zero overrides.
+replicaCount: 1
+
+image:
+  repository: myorg/webapp
+  tag: ""   # falls back to .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  hosts:
+    - host: webapp.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+env:
+  LOG_LEVEL: info
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi

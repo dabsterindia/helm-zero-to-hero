@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "mychart.fullname" . }}
+  labels:
+    {{- include "mychart.labels" . | nindent 4 }}
+spec:
+  # TASK 2a: replicas from .Values.replicaCount
+  replicas: # TODO
+  selector:
+    matchLabels:
+      {{- include "mychart.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "mychart.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          # TASK 2b: image = "<repository>:<tag>", tag falls back to .Chart.AppVersion when .Values.image.tag is empty
+          image: # TODO
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              # TASK 2c: containerPort from .Values.service.port
+              containerPort: # TODO
+              protocol: TCP
+          volumeMounts:
+            # TASK 2d: mount the ConfigMap (see configmap.yaml) at /etc/mychart/config, read-only
+            - name: app-config
+              mountPath: # TODO
+              readOnly: true
+          resources:
+            # TASK 2e: straight toYaml passthrough of .Values.resources
+            # TODO
+      volumes:
+        - name: app-config
+          configMap:
+            name: {{ include "mychart.fullname" . }}

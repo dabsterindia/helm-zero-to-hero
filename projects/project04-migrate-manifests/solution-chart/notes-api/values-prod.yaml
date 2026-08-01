@@ -1,0 +1,27 @@
+replicaCount: 4
+
+image:
+  tag: "0.4"
+
+logLevel: warn
+
+database:
+  host: notes-db.notes-prod.svc.cluster.local
+
+config:
+  FEATURE_FLAG_NEW_EDITOR: "false"
+  MAX_NOTE_LENGTH: "10000"
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 4
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70

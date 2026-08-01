@@ -1,0 +1,6 @@
+apiVersion: v2
+name: hookdemo
+description: Lab 8 reference solution — pre-upgrade migration hook
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

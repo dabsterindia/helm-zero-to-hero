@@ -1,0 +1,31 @@
+suite: test deployment
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: should default to 1 replica
+    asserts:
+      - equal:
+          path: spec.replicas
+          value: 1
+
+  - it: should set replica count from values
+    set:
+      replicaCount: 4
+    asserts:
+      - equal:
+          path: spec.replicas
+          value: 4
+
+  - it: should default image tag to Chart.AppVersion
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: "nginxdemos/hello:1.0.0"
+
+  - it: should use image.tag when set
+    set:
+      image.tag: "2.5.0"
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: "nginxdemos/hello:2.5.0"

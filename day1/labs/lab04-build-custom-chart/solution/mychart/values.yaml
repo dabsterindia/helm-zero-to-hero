@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  pullPolicy: IfNotPresent
+  tag: ""   # defaults to .Chart.AppVersion when empty
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: "nginx"
+  hosts:
+    - host: mychart.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+
+appConfig:
+  logLevel: info
+  featureFlags:
+    darkMode: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

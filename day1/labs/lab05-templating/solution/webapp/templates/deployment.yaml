@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "webapp.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}
+        release: {{ .Release.Name }}
+    spec:
+      containers:
+        {{/* EXERCISE 1: single-pipeline name derivation */}}
+        - name: {{ .Release.Name | lower | trimSuffix "-" | trunc 63 }}
+          image: {{ include "webapp.imageRef" . }}
+          env:
+            {{/* EXERCISE 2: range over a map, quote every value */}}
+            {{- range $key, $value := .Values.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+
+          {{/* EXERCISE 4: with-scoped, only emitted if non-empty */}}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
+        {{/* EXERCISE 3: range over a list of objects; need $ to reach .Values.image.registry */}}
+        {{- range .Values.sidecars }}
+        - name: {{ .name }}
+          image: "{{ $.Values.image.registry }}/{{ .image }}"
+        {{- end }}

@@ -1,0 +1,22 @@
+global: {}
+
+frontend:
+  replicaCount: 1
+
+backend:
+  replicaCount: 1
+
+database:
+  enabled: true    # set false + configure backend.database.* to use an external DB instead
+
+migration:
+  enabled: true
+  command:
+    - "echo"
+    - "running migrations..."
+
+ingress:
+  enabled: false
+  className: nginx
+  host: webshop.local
+  tls: []

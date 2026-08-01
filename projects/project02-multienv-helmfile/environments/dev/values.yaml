@@ -1,0 +1,11 @@
+frontend:
+  replicaCount: 1
+
+backend:
+  replicaCount: 1
+
+database:
+  enabled: true
+
+ingress:
+  enabled: false

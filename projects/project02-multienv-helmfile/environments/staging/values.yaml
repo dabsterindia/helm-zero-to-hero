@@ -1,0 +1,12 @@
+frontend:
+  replicaCount: 2
+
+backend:
+  replicaCount: 2
+
+database:
+  enabled: true
+
+ingress:
+  enabled: true
+  host: webshop.staging.example.com

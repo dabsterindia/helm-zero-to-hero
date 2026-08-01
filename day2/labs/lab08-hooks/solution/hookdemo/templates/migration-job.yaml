@@ -1,0 +1,34 @@
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-hookdemo-migrate
+  labels:
+    app: hookdemo-migrate
+    release: {{ .Release.Name }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "0"
+    # Deliberately just before-hook-creation (not hook-succeeded) for this lab:
+    # it keeps the completed Job around so you can inspect it with `kubectl get
+    # jobs` / `kubectl logs` between deploys, while still guaranteeing no name
+    # collision on the next install/upgrade. Production charts often add
+    # hook-succeeded too (see 08-hooks.md §8.5) to avoid ANY leftover Job
+    # objects — the trade-off is you lose the ability to inspect a
+    # successful run's logs after the fact.
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: hookdemo-migrate
+        release: {{ .Release.Name }}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: busybox:stable
+          command:
+            {{- toYaml .Values.migration.command | nindent 12 }}
+{{- end }}

@@ -1,0 +1,17 @@
+{{/*
+TASK 5: Wrap this whole resource in an {{- if .Values.ingress.enabled }} / {{- end -}}
+guard, then range over .Values.ingress.hosts (each has .host and a nested .paths list,
+each path has .path and .pathType) to build the `rules` list below.
+Remember: inside a nested range, "." is rebound to the loop item — use "$" to reach
+the root context (needed for $.Values.service.port).
+*/}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "mychart.fullname" . }}
+  labels:
+    {{- include "mychart.labels" . | nindent 4 }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    # TODO: range over .Values.ingress.hosts / .paths and build the rules list

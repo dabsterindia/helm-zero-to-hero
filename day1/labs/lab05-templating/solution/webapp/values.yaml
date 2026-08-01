@@ -1,0 +1,28 @@
+replicaCount: 1
+
+image:
+  registry: docker.io
+  repository: myorg/webapp
+  tag: ""   # falls back to .Chart.AppVersion
+
+env:
+  LOG_LEVEL: info
+  MAX_CONNECTIONS: "100"
+  FEATURE_DARK_MODE: "true"
+
+sidecars:
+  - name: log-shipper
+    image: fluent-bit
+  - name: metrics-exporter
+    image: prom-exporter
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+database:
+  passwordSecretRef: webapp-db-credentials

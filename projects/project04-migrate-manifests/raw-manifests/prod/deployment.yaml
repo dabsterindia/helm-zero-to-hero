@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes-api
+  namespace: notes-prod
+  labels:
+    app: notes-api
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: notes-api
+  template:
+    metadata:
+      labels:
+        app: notes-api
+    spec:
+      containers:
+        - name: notes-api
+          image: nginxdemos/hello:0.4
+          ports:
+            - containerPort: 80
+          env:
+            - name: LOG_LEVEL
+              value: warn
+            - name: DB_HOST
+              value: notes-db.notes-prod.svc.cluster.local
+            - name: DB_PASSWORD
+              value: "Pr0d-S3cret-Do-Not-Leak!"
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          envFrom:
+            - configMapRef:
+                name: notes-api-config
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: notes-api
+  namespace: notes-prod
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: notes-api
+  minReplicas: 4
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

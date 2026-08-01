@@ -1,0 +1,12 @@
+{{/*
+TASK 1: Implement the pre-upgrade/pre-install migration hook described in
+the lab README. Requirements:
+  - wrap the whole resource in {{- if .Values.migration.enabled }}
+  - annotations: helm.sh/hook: pre-install,pre-upgrade
+                 helm.sh/hook-weight: "0"
+                 helm.sh/hook-delete-policy: before-hook-creation
+  - spec.backoffLimit: 1
+  - pod: restartPolicy: Never, one container running .Values.migration.command
+See 08-hooks.md §8.8 for the reference pattern this is based on.
+*/}}
+# TODO: implement the Job resource described above.
